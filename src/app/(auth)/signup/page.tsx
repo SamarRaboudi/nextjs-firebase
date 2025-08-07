@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signUpWithEmail, signInWithGoogle } from "../firebase/auth";
-import { setSessionCookie } from '../utils/sessionCookie';
-import PasswordInput from "../components/passwordInput";
+import { signUpWithEmail, signInWithGoogle } from "../../firebase/auth";
+import { setSessionCookie } from '../../utils/sessionCookie';
+import PasswordInput from "../../components/passwordInput";
+import Link from 'next/link';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -36,9 +37,8 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h2>
+    <div>
+       <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h2>
         
         <form onSubmit={handleSignup} className="space-y-5 text-gray-700">
           <div>
@@ -87,10 +87,8 @@ export default function SignUpPage() {
 
          <p className="mt-4 text-center text-sm text-gray-600">
           Already have an account?{" "}
-          <a href="/login" className="text-blue-600 hover:underline">Login</a>
+          <Link href="/login" className="text-blue-600 hover:underline">Login</Link>
         </p>
-
-      </div>
     </div>
   );
 }

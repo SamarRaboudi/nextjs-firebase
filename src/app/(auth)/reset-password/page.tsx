@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { isPasswordStrong, confirmResetPassword } from '../firebase/auth';
+import { isPasswordStrong, confirmResetPassword } from '../../firebase/auth';
 import { useSearchParams, useRouter } from 'next/navigation';
-import PasswordInput from '../components/passwordInput';
+import PasswordInput from '../../components/passwordInput';
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState('');
@@ -37,9 +37,8 @@ export default function ResetPasswordPage() {
 
   return (
 
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-            <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Reset Your Password</h2>
+    <div>
+         <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Reset Your Password</h2>
 
             <div className='text-gray-700'>
                 {success ? (
@@ -53,6 +52,7 @@ export default function ResetPasswordPage() {
                         required
                         id="password"
                         name="password"
+                        placeholder="New password"
                     />
                     {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
                     <button
@@ -64,7 +64,6 @@ export default function ResetPasswordPage() {
                     </>
                 )}
             </div>
-        </div>
     </div>
   );
 }

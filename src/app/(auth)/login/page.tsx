@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signInWithEmail, signInWithGoogle, resetPassword } from "../firebase/auth";
-import { setSessionCookie } from '../utils/sessionCookie';
-import PasswordInput from '../components/passwordInput';
+import { signInWithEmail, signInWithGoogle, resetPassword } from "../../firebase/auth";
+import { setSessionCookie } from '../../utils/sessionCookie';
+import PasswordInput from '../../components/passwordInput';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function LoginPage() {
     try {
       await signInWithEmail(email, password, rememberMe);
       await setSessionCookie(rememberMe);
-      router.push("/"); 
+      router.push("/dashboard"); 
     } catch (err: any) {
       setError(err.message);
     }
@@ -30,16 +31,15 @@ export default function LoginPage() {
     try {
       await signInWithGoogle();
       await setSessionCookie(true);
-      router.push("/");
+      router.push("/dashboard");
     } catch (err: any) {
       setError(err.message);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
+   <div>
+     <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
         
         <form onSubmit={handleLogin} className="space-y-5 text-gray-700">
           <div>
@@ -113,9 +113,8 @@ export default function LoginPage() {
 
         <p className="mt-4 text-center text-sm text-gray-600">
           Don’t have an account?{" "}
-          <a href="/signup" className="text-blue-600 hover:underline">Sign up</a>
+          <Link href="/signup" className="text-blue-600 hover:underline">Sign up</Link>
         </p>
-      </div>
-    </div>
+   </div>
   );
 }
